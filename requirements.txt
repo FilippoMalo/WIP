@@ -1,0 +1,12 @@
+pandas
+numpy
+faker
+scikit-learn
+matplotlib
+seaborn
+mysql-connector-python
+sqlalchemy
+pymupdf
+chromadb
+jupyter
+python-dotenv
