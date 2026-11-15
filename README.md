@@ -2,7 +2,7 @@
 
 **Author:** Filippo Malocco  
 **Degree:** Master in Digital Transformation Management (University of Bologna)  
-**Context:** Scuderia Ferrari 
+**Context:** F1 team
 
 ---
 
