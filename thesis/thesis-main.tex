@@ -42,7 +42,15 @@ Optional. Max 1 page.
 
 Write introduction here.
 
-\cite{sarmahHybridRAGIntegratingKnowledge2024} is an example of a citation.
+Contesto: Il mondo Motorsport e l'impatto delle Financial Regulations (Cost Cap) sulla gestione dei Direct Materials.
+
+Il Problema: Il limite dell'Early Binding e della valorizzazione FIFO/Media Ponderata senza tracciabilità seriale.
+
+Obiettivo e Research Questions (RQ): Come la serializzazione + Late Binding + AI possono risolvere il gap tra flusso fisico e contabile.
+
+Metodologia (Overview): Breve introduzione alla Design Science Research (Peffers et al.) e struttura della tesi.
+
+\cite{SarmahHybridRAGIntegratingKnowledge2024} is an example of a citation.
 
 %
 \paragraph{Thesis Structure.} % Optional paragraph title
@@ -66,15 +74,34 @@ Finally, \Cref{chap:conclusions} concludes this thesis by summarising its main c
 Write background here.
 
 This section is likely to contain a lot of citations.
+
+Supply Chain \& Intralogistics: Concetti di Postponement, Late Binding e Item-Level Traceability (barcode/RFID) in contesti ad alta affidabilità.
+
+Financial Compliance \& Continuous Auditing: Differenze contabili tra FIFO/Media Ponderata e Specific Identification Method (Costo Specifico).
+
+Anomaly Detection nei dati transazionali: Stato dell'arte sugli algoritmi non supervisionati, con focus matematico sull'Isolation Forest.
+
+Generative AI \& Hybrid RAG: Architetture RAG tradizionali vs Hybrid RAG con Tool Calling (SQL + Vector Search) per l'automazione degli audit.
+
 %
-For instance in \cite{AnzengruberSocInfo2013} the authors propose a novel means for tackling with the problem of preventing bad things from happening.
+For instance in \cite{SarmahHybridRAGIntegratingKnowledge2024} the authors propose a novel means for tackling with the problem of preventing bad things from happening.
 
 %----------------------------------------------------------------------------------------
-\chapter{Design} % possible chapter for Projects
-\label{chap:design}
+\chapter{Problem Analysis \& System Design} % possible chapter for Projects
+\label{chap:problem-analysis-system-design}
 %----------------------------------------------------------------------------------------
 
 Write design here.
+
+Corrisponde agli Step 2 e 3 della DSR (Objectives \& Design).
+
+Analisi As-Is: Mappatura del processo attuale (diagramma BPMN As-Is) e formalizzazione dei pain points (scarti nascosti, distorsioni di costo, lentezza negli audit).
+
+Requisiti della Soluzione (Design Requirements): Cosa deve garantire il nuovo sistema (tracciabilità 1:1, intercettazione anomalie, audit rapido).
+
+Processo To-Be: Diagramma BPMN del Magazzino Neutro Serializzato e del prelievo con Late Binding.
+
+Architettura Dati e Sistema: Diagramma EER di MySQL Workbench (\texttt{Part\_Catalog}, \texttt{Theoretical\_BoM}, \texttt{Serialized\_Inventory}, \texttt{Picking\_Transactions}) e schema a blocchi dell'architettura a 3 livelli (Data Capture, ML Validation, Hybrid RAG).
 
 \begin{figure}
 	\centering
@@ -96,6 +123,16 @@ For instance, in \Cref{fig:classes}, we describe a class diagram produced by mea
 
 Write implementation here.
 
+Corrisponde alla parte operativa dello Step 3 e allo Step 4 della DSR (Development \& Demonstration).
+
+Setup del Database: Traduzione dello schema EER in MySQL (vincoli, chiavi primarie composte, indici).
+
+Generazione del Dataset Sintetico (\texttt{01\_data\_generator.py}): Spiegazione delle logiche di simulazione in Python, motivazione dell'uso di dati sintetici (tutela NDA/segreto industriale) e iniezione controllata delle anomalie (es. 5\% di doppi prelievi/scrap non dichiarati).
+
+Pipeline di Anomaly Detection (\texttt{02\_anomaly\_detection.py}): Feature engineering (es. delta temporale tra prelievi, scostamento costo) e addestramento dell'Isolation Forest con scikit-learn.
+
+Assistente AI (\texttt{03\_hybrid\_rag\_agent.py}): Implementazione del database vettoriale (ChromaDB) sul PDF del regolamento FIA e integrazione del Tool Calling SQL.
+
 \lstinputlisting[
 	float,
 	language=Java,
@@ -114,7 +151,15 @@ For instance, in \Cref{lst:helloworld}, we describe an hello world program in Ja
 \label{chap:validation}
 %----------------------------------------------------------------------------------------
 
-Write implementation here
+Write validation here
+
+Corrisponde allo Step 5 della DSR (Evaluation).
+
+Valutazione del Modello ML: Grafici e metriche (Precision, Recall, F1-Score, Confusion Matrix) calcolate confrontando gli alert dell'Isolation Forest con le anomalie che hai iniettato tu (Ground Truth).
+
+Analisi d'Impatto Finanziario (Simulazione Cost Cap): Confronto quantitativo (€) sul tuo dataset sintetico tra l'imputazione tradizionale (FIFO) e l'imputazione a Costo Specifico Serializzato.
+
+Test sull'Hybrid RAG: 2 o 3 casi d'uso reali di domande da audit FIA poste all'assistente, valutando accuratezza delle query SQL generate e riduzione del tempo di risposta rispetto al controllo manuale.
 
 %----------------------------------------------------------------------------------------
 \chapter{\conclusionsname}
@@ -122,6 +167,16 @@ Write implementation here
 %----------------------------------------------------------------------------------------
 
 Write conclusions here.
+
+Corrisponde allo Step 6 della DSR (Communication).
+
+Sintesi dei Risultati: Risposta diretta alle Research Questions poste nel Capitolo 1.
+
+Implicazioni Manageriali: Cosa serve davvero in azienda per adottare questo sistema (Change Management in officina, gestione delle resistenze dei meccanici, governance IT/PMO).
+
+Limiti dello Studio: Utilizzo di dati sintetici, assenza di test fisico con lettori barcode sul campo.
+
+Sviluppi Futuri: Integrazione con RFID/IoT, estensione a tutta la catena dei fornitori esterni, dashboard live in Power BI.
 
 
 %----------------------------------------------------------------------------------------
